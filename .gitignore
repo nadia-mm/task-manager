@@ -1,0 +1,51 @@
+# Docker
+docker-compose.override.yml
+.docker/
+
+# IDE
+.vscode/
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Task API (Java/Maven)
+task-api/target/
+task-api/.mvn/
+task-api/mvnw
+task-api/mvnw.cmd
+task-api/.settings/
+task-api/.classpath
+task-api/.project
+task-api/.factorypath
+task-api/bin/
+
+# Task UI (Node/React)
+task-ui/node_modules/
+task-ui/dist/
+task-ui/dist-ssr/
+task-ui/.vite/
+task-ui/coverage/
+task-ui/.nyc_output/
+task-ui/package-lock.json
+task-ui/yarn.lock
+task-ui/pnpm-lock.yaml
+
+# Test coverage
+*.lcov
+.coverage/

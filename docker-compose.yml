@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  task-api:
+    build:
+      context: ./task-api
+      dockerfile: Dockerfile
+    container_name: task-api
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_APPLICATION_NAME=task-api
+      - SPRING_DATASOURCE_URL=jdbc:h2:mem:tasksdb
+      - SPRING_DATASOURCE_DRIVER_CLASS_NAME=org.h2.Driver
+      - SPRING_DATASOURCE_USERNAME=sa
+      - SPRING_DATASOURCE_PASSWORD=
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+      - SPRING_H2_CONSOLE_ENABLED=true
+    networks:
+      - task-network
+
+  task-ui:
+    build:
+      context: ./task-ui
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=http://localhost:8080
+    container_name: task-ui
+    ports:
+      - "3000:80"
+    depends_on:
+      - task-api
+    networks:
+      - task-network
+
+networks:
+  task-network:
+    driver: bridge
